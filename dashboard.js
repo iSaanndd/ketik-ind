@@ -394,8 +394,16 @@ filteredOrders.forEach(order => {
       downloadButton.textContent = "Memuat...";
 
       const { data, error } = await supabaseClient.storage
-        .from("customer-files")
-        .createSignedUrl(order.file_path, 60);
+  .from("customer-files")
+  .createSignedUrl(order.file_path, 60, {
+    download: order.file_name || true
+  });
+
+if (error) {
+  alert("Gagal mengambil file: " + error.message);
+} else {
+  window.location.href = data.signedUrl;
+}
 
       if (error) {
         alert("Gagal mengambil file: " + error.message);
