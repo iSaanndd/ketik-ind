@@ -400,10 +400,20 @@ filteredOrders.forEach(order => {
       if (error) {
         alert("Gagal mengambil file: " + error.message);
       } else {
-        const link = document.createElement("a");
-        link.href = data.signedUrl;
-        link.download = order.file_name || "dokumen-pelanggan";
-        link.click();
+        const response = await fetch(data.signedUrl);
+const blob = await response.blob();
+
+const fileUrl = URL.createObjectURL(blob);
+const link = document.createElement("a");
+
+link.href = fileUrl;
+link.download = order.file_name || "dokumen-pelanggan";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+URL.revokeObjectURL(fileUrl);
       }
 
       downloadButton.disabled = false;
