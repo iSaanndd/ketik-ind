@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Ketik Ind.</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>Ketik Ind.</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <nav>
+        <a href="#" class="nav-link active">
+          Dashboard
+        </a>
+
+        <a href="#orders" class="nav-link">
+          Pesanan
+        </a>
+      </nav>
+
+      <button id="logoutBtn" class="logout-button">
+        Logout
+      </button>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+      <header class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Selamat datang di pengelolaan Ketik Ind.</p>
+        </div>
+      </header>
+
+      <!-- STATISTIK -->
+      <section class="stats">
+
+<section class="chart-section">
+  <div class="chart-header">
+    <h2>Statistik Pesanan</h2>
+    <p>Ringkasan status pesanan pelanggan</p>
+  </div>
+  <div class="chart-container">
+    <canvas id="ordersChart"></canvas>
+  </div>
+</section>
+<section class="chart-section">
+  <div class="chart-header">
+    <h2>Grafik Pendapatan</h2>
+    <p>Rekap pendapatan berdasarkan bulan dan tahun</p>
+
+<div class="revenue-filter">
+  <select id="revenueMonth">
+    <option value="all">Semua Bulan</option>
+    <option value="0">Januari</option>
+    <option value="1">Februari</option>
+    <option value="2">Maret</option>
+    <option value="3">April</option>
+    <option value="4">Mei</option>
+    <option value="5">Juni</option>
+    <option value="6">Juli</option>
+    <option value="7">Agustus</option>
+    <option value="8">September</option>
+    <option value="9">Oktober</option>
+    <option value="10">November</option>
+    <option value="11">Desember</option>
+  </select>
+
+  <select id="revenueYear">
+    <option value="2027">2027</option>
+    <option value="2026">2026</option>
+  </select>
+  <button id="exportExcelBtn" class="export-btn">
+  Download Laporan Excel
+</button>
+</div>
+
+  <div class="chart-container">
+    <canvas id="revenueChart"></canvas>
+  </div>
+</section>
+        
+<section class="stats">
+  <div class="stat-card">
+    <span>Total Pesanan</span>
+    <h2 id="totalOrders">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <span>Menunggu</span>
+    <h2 id="pendingOrders">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <span>Diproses</span>
+    <h2 id="processingOrders">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <span>Selesai</span>
+    <h2 id="completedOrders">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <span>Total Pendapatan</span>
+    <h2 id="totalRevenue">Rp0</h2>
+  </div>
+
+  <div class="stat-card">
+    <span>Pendapatan Bulan Ini</span>
+    <h2 id="monthlyRevenue">Rp0</h2>
+  </div>
+</section>
+
+      </section>
+
+      <!-- DAFTAR PESANAN -->
+      <section class="orders-section" id="orders">
+
+        <div class="orders-header">
+          <div>
+            <h2>Daftar Pesanan</h2>
+            <p>Kelola pesanan pelanggan Ketik Ind.</p>
+          </div>
+        </div>
+
+        <div class="order-tools">
+          <input
+            type="text"
+            id="searchOrder"
+            placeholder="Cari nama pelanggan..."
+          >
+
+          <select id="filterStatus">
+            <option value="Semua">Semua Status</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+
+        <p id="loadingMessage">Memuat pesanan...</p>
+
+        <div id="ordersList"></div>
+
+      </section>
+
+      <footer>
+        © 2026 Ketik Ind. - Admin Panel
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="supabase.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>

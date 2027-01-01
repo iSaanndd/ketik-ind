@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin | Ketik Ind.</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <div class="login-card">
+            <h1>Ketik Ind.</h1>
+            <p class="subtitle">Admin Dashboard</p>
+
+            <h2>Selamat Datang</h2>
+            <p class="description">Silakan login untuk mengelola pesanan.</p>
+
+            <form id="loginForm">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email admin"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Login Admin
+                </button>
+            </form>
+
+            <p id="message" role="status"></p>
+
+            <a href="index.html" class="back-link">
+                ← Kembali ke Beranda
+            </a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
